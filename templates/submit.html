@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Submit New Complaint</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" enctype="multipart/form-data">
+
+                <div class="mb-3">
+                <label class="form-label fw-bold">Full Name</label>
+                <input type="text" name="student_name" id="studentName" class="form-control" placeholder="Enter your name">
+                <div class="form-text">Leave blank or check 'Anonymous' below to hide identity.</div>
+                </div>
+
+                <div class="form-check form-switch mb-3">
+                <input type="checkbox" class="form-check-input" name="anonymous" id="anonCheck" onchange="toggleNameField()">
+                <label class="form-check-label" for="anonCheck">Submit Anonymously</label>
+                </div>
+
+                <div class="mb-3">
+                <label class="form-label fw-bold">Department</label>
+                <select name="department" class="form-select">
+                <option value="" disabled selected>Select Department</option>
+                <option>IT Department</option>
+                <option>Library</option>
+                <option>Hostel</option>
+                <option>Canteen</option>
+                <option>Administration</option>
+                </select>
+                </div>
+
+                <div class="mb-3">
+                <label class="form-label fw-bold">Complaint Title</label>
+                <input type="text" name="title" class="form-control" placeholder="Brief subject" required>
+                </div>
+
+                <div class="mb-3">
+                <label class="form-label fw-bold">Description</label>
+                <textarea name="description" class="form-control" rows="4" placeholder="Describe your issue in detail..."></textarea>
+                </div>
+
+                <div class="mb-3">
+                <label class="form-label fw-bold">Upload Supporting Image (Optional)</label>
+                <input type="file" name="image" id="imageInput" class="form-control" onchange="validateSize(this)">
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button class="btn btn-success btn-lg">
+                        <i class="fas fa-check-circle me-2"></i>Submit Complaint
+                    </button>
+                    <a href="/" class="btn btn-link text-muted text-decoration-none">Cancel</a>
+                </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleNameField() {
+    const nameInput = document.getElementById('studentName');
+    const anonCheck = document.getElementById('anonCheck');
+    if (anonCheck.checked) {
+        nameInput.value = "";
+        nameInput.disabled = true;
+        nameInput.placeholder = "Identity Hidden";
+    } else {
+        nameInput.disabled = false;
+        nameInput.placeholder = "Enter your name";
+    }
+}
+
+function validateSize(input) {
+    const limit = 2 * 1024 * 1024; // 2MB in bytes
+    if (input.files[0] && input.files[0].size > limit) {
+        alert("The selected file is too large. Max size is 2MB.");
+        input.value = ""; // Clear the selection
+    }
+}
+</script>
+{% endblock %}

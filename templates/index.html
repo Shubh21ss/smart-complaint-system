@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="row justify-content-center align-items-center" style="min-height: 70vh;">
+    <div class="col-md-8 text-center">
+        <div class="display-4 fw-bold mb-3">Smart Complaint System</div>
+        <p class="lead text-secondary mb-5">A streamlined portal for college students to report and track grievances efficiently and transparently.</p>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <i class="fas fa-paper-plane fa-3x text-primary mb-3"></i>
+                    <h3>File a Report</h3>
+                    <p class="text-muted small">Submit your complaint anonymously or with your name.</p>
+                    <a href="/submit" class="btn btn-primary mt-auto">Submit Complaint</a>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <i class="fas fa-tasks fa-3x text-warning mb-3"></i>
+                    <h3>Track Status</h3>
+                    <p class="text-muted small">Check the real-time progress of your submitted complaint.</p>
+                    <a href="/track" class="btn btn-warning mt-auto">Track Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
